@@ -165,3 +165,34 @@ th {
   .rail { flex-direction: row; align-items: center; overflow-x: auto; }
   .rail-nav { flex-direction: row; }
 }
+
+/* ===== 序空洞搁置袋 ===== */
+.洞条 {
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d8a08f;
+  border-left: 4px solid var(--copper);
+  background: #fbf0ea;
+  border-radius: 6px;
+}
+.洞条-title { font-weight: 700; color: var(--danger); margin-bottom: 0.45rem; font-size: 0.95rem; }
+.洞条-row { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.55rem; }
+.洞条-row b { color: var(--copper-dim); }
+.洞袋 { display: flex; flex-direction: column; gap: 0.5rem; }
+.洞控 { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end; }
+.洞控 label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; color: var(--mute); }
+.洞控 input {
+  width: 8.5rem; padding: 0.42rem 0.55rem; border: 1px solid var(--line);
+  border-radius: 5px; font: 500 0.9rem var(--font-body); background: #fff; color: var(--ink);
+}
+.洞表题 { margin: 0.9rem 0 0.35rem; font-size: 0.95rem; color: var(--moss); font-family: var(--font-display); }
+.洞表 { width: 100%; border-collapse: collapse; }
+.洞表 tr.row-hole td { background: #f7e3dc; }
+.洞表 tr.row-torn td { background: #f3e6cf; }
+.洞表 tr.row-dead td { background: #eceff0; color: var(--mute); }
+.洞表 tr.row-ok td { background: #e9f2ec; }
+.pager { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.5rem; font-size: 0.86rem; color: var(--mute); }
+.pager button.act { padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+.pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+.cell.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.洞位摘要 { font-size: 0.85rem; color: var(--copper-dim); font-weight: 600; }

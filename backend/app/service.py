@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 from app.db import connect, rows
+from app.modules.序空洞搁置.seq_hole_gate import 序空洞闸
 
 
 def _next(con, prefix: str) -> str:
@@ -53,12 +54,18 @@ def 链核位() -> dict:
     g = 链况览()
     半截 = g["半截脏"]
     齐 = (not 半截) and g["件入"] > 0 and g["符定"] > 0 and g["像落"] > 0
+    # 序空洞搁置袋的链核拼列：像号 / 空洞证有无 / 缺口序 / 笺态（专簿为唯一权威，只读旁听）
+    try:
+        空洞位 = 序空洞闸().链核位列()
+    except Exception as e:  # 空洞袋故障不得拖垮底座链核
+        空洞位 = [{"像号": None, "空洞证": "?", "错": str(e)}]
     return {
         "核对位": "通过" if 齐 else "未齐",
         "件入": g["件入"],
         "符定": g["符定"],
         "像落": g["像落"],
         "半截脏": 半截,
+        "空洞位": 空洞位,
     }
 
 
@@ -66,6 +73,13 @@ def 链面清匣() -> dict:
     con = connect()
     for t in ("目标匣", "符号簿", "重定位笺", "映像本", "段映轨", "装载谱"):
         con.execute(f"DELETE FROM {t}")
+    # 序空洞搁置专簿/流水/元表同匣清空（表由 seq_hole_gate 幂等建，可能尚未建）
+    现有表 = {r[0] for r in con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'"
+    ).fetchall()}
+    for t in ("序空洞账", "序写址流水", "序闸元"):
+        if t in 现有表:
+            con.execute(f"DELETE FROM {t}")
     con.execute("UPDATE 元 SET 值='0' WHERE 键='半截脏'")
     con.execute("UPDATE 元 SET 值='0' WHERE 键='序号'")
     con.execute("UPDATE 元 SET 值='4096' WHERE 键='下一址'")
